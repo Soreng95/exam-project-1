@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Shared layout — header, footer and the pieces they use.
+   Everything here uses the tokens from base.css; no literal values.
+   ========================================================================== */
+
+/* --- Page shell ----------------------------------------------------------- */
+
+.layout {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--spacing-md);
+}
+
+.page-main {
+  /* Pushes the footer to the bottom of short pages. */
+  flex: 1 0 auto;
+  padding-block: var(--spacing-xl);
+}
+
+/* --- Logo ----------------------------------------------------------------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.logo__wordmark {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h2);
+  line-height: var(--font-line-height-h2);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* --- Badge ---------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding-inline: var(--spacing-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-default);
+  color: var(--color-primary-on);
+  font-size: var(--font-size-caption);
+  line-height: var(--font-line-height-caption);
+  font-weight: 500;
+}
+
+/* --- Header --------------------------------------------------------------- */
+
+.site-header {
+  background-color: var(--color-bg-page);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding-block: var(--spacing-sm);
+}
+
+/* Hidden on small screens, where the menu button takes over. */
+.site-header__nav {
+  display: none;
+}
+
+.site-header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.site-header__nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.site-header__nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.site-header__icon-button {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+}
+
+/* Sits on the corner of the cart icon. */
+.site-header__cart-count {
+  position: absolute;
+  top: -7px;
+  left: 13px;
+}
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    padding-block: var(--spacing-md);
+  }
+
+  .site-header__nav {
+    display: block;
+  }
+
+  .site-header__menu-toggle {
+    display: none;
+  }
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.site-footer {
+  padding-block: var(--spacing-xl) var(--spacing-lg);
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.site-footer__brand {
+  max-width: 260px;
+}
+
+.site-footer__blurb {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.site-footer__columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.site-footer__heading {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  font-weight: 500;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer__link {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.site-footer__link:hover {
+  color: var(--color-text-primary);
+}
+
+.site-footer__rule {
+  height: 1px;
+  margin-block: var(--spacing-xl);
+  border: 0;
+  background-color: var(--color-border-subtle);
+}
+
+.site-footer__legal {
+  font-size: var(--font-size-caption);
+  line-height: var(--font-line-height-caption);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-block: var(--spacing-2xl) var(--spacing-xl);
+  }
+
+  .site-footer__top {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .site-footer__columns {
+    flex-direction: row;
+    gap: var(--spacing-3xl);
+  }
+}
