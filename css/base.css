@@ -27,7 +27,7 @@
   --neutral-200: #e6e8eb;
   --neutral-300: #cfd4d9;
   --neutral-400: #9ba3ab;
-  --neutral-500: #6b7480;
+  --neutral-500: #5f6771;
   --neutral-600: #4c545e;
   --neutral-700: #343a42;
   --neutral-800: #21262b;
@@ -52,7 +52,10 @@
   --color-bg-inverse: var(--neutral-900);
 
   --color-text-primary:   var(--neutral-900);
+  /* Darkened so it clears 4.5:1 on bg-subtle as well as on bg-page. */
   --color-text-secondary: var(--neutral-500);
+  /* Fails 4.5:1 as body text, so it is only used where WCAG does not
+     require contrast: disabled controls. */
   --color-text-muted:     var(--neutral-400);
   --color-text-inverse:   var(--neutral-0);
   --color-text-accent:    var(--violet-600);
@@ -224,6 +227,25 @@ a {
   outline: 2px solid var(--color-border-accent);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* Hidden until focused. A skip link that never appears is no use to someone
+   navigating with a keyboard but not a screen reader. */
+.skip-link {
+  position: absolute;
+  left: var(--spacing-md);
+  top: var(--spacing-md);
+  z-index: 10;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  box-shadow: var(--elevation-raised);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Visually hidden but still announced by screen readers. */

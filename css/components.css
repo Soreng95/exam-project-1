@@ -61,6 +61,8 @@
 /* --- Header --------------------------------------------------------------- */
 
 .site-header {
+  /* So the opened navigation can be positioned against the header. */
+  position: relative;
   background-color: var(--color-bg-page);
   border-bottom: 1px solid var(--color-border-subtle);
 }
@@ -76,6 +78,24 @@
 /* Hidden on small screens, where the menu button takes over. */
 .site-header__nav {
   display: none;
+}
+
+/* Opened by the menu button. It drops below the header bar rather than
+   squeezing into it. */
+.site-header__nav--open {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-page);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.site-header__nav--open .site-header__nav-list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
 }
 
 .site-header__nav-list {
@@ -196,7 +216,7 @@
 .site-footer__legal {
   font-size: var(--font-size-caption);
   line-height: var(--font-line-height-caption);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 @media (min-width: 768px) {
@@ -307,7 +327,7 @@
 .product-card__price-was {
   font-size: var(--font-size-body-sm);
   line-height: var(--font-line-height-body-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   text-decoration: line-through;
 }
 
@@ -431,7 +451,7 @@
 .breadcrumb li + li::before {
   content: "/";
   margin-right: var(--spacing-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 /* --- Product detail ------------------------------------------------------- */
@@ -468,7 +488,7 @@
 .product-detail__price-was {
   font-size: var(--font-size-body);
   line-height: var(--font-line-height-body);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   text-decoration: line-through;
 }
 
