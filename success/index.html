@@ -50,8 +50,16 @@
     </header>
 
     <main id="main" class="page-main layout">
-      <h1>Thank you</h1>
-      <p>Order confirmation goes here.</p>
+      <h1>Thank you for your order</h1>
+      <p>Your order has been placed.</p>
+
+      <div data-order-details></div>
+
+      <p class="status status--loading">
+        This is a student project. No payment was taken and nothing will be sent.
+      </p>
+
+      <a class="button button--primary" href="../index.html">Keep shopping</a>
     </main>
 
     <footer class="site-footer">
@@ -94,5 +102,6 @@
       </div>
     </footer>
     <script type="module" src="../js/layout.js"></script>
+    <script type="module" src="../js/pages/success.js"></script>
   </body>
 </html>
