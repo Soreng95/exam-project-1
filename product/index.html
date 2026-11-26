@@ -50,8 +50,16 @@
     </header>
 
     <main id="main" class="page-main layout">
-      <h1>Product</h1>
-      <p>Product details go here.</p>
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="../index.html">Products</a></li>
+          <li aria-current="page" data-breadcrumb-title>Product</li>
+        </ol>
+      </nav>
+
+      <div class="product-detail" data-product-detail>
+        <p class="status status--loading" role="status">Loading product&hellip;</p>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -94,5 +102,6 @@
       </div>
     </footer>
     <script type="module" src="../js/layout.js"></script>
+    <script type="module" src="../js/pages/product.js"></script>
   </body>
 </html>
