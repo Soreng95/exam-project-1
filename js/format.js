@@ -49,3 +49,8 @@ export function formatRating(rating) {
   }
   return `${rating} out of 5`;
 }
+
+/** "1 item" rather than "1 items" in the cart summary. */
+export function pluralise(count, singular) {
+  return `${count} ${count === 1 ? singular : singular + "s"}`;
+}
