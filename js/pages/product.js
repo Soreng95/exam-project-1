@@ -92,10 +92,48 @@ function buildReviews(reviews) {
   return section;
 }
 
+/**
+ * The page is one file serving every product, so the description and the
+ * Open Graph tags have to be filled in once the product is known. Without
+ * this every product would share the same placeholder summary.
+ */
+function updateMetaTags(product) {
+  // Long descriptions get cut; search results show about this much anyway.
+  const summary = product.description.length > 155
+    ? `${product.description.slice(0, 152).trimEnd()}…`
+    : product.description;
+
+  const tags = {
+    'meta[name="description"]': summary,
+    'meta[property="og:description"]': summary,
+    'meta[property="og:title"]': `${product.title} | Aurora`,
+  };
+
+  for (const [selector, content] of Object.entries(tags)) {
+    document.querySelector(selector)?.setAttribute("content", content);
+  }
+
+  document.querySelector('meta[property="og:type"]')?.setAttribute("content", "product");
+
+  // The API image URL is absolute, which is what Open Graph needs.
+  if (product.image?.url) {
+    let image = document.querySelector('meta[property="og:image"]');
+
+    if (!image) {
+      image = document.createElement("meta");
+      image.setAttribute("property", "og:image");
+      document.head.append(image);
+    }
+
+    image.setAttribute("content", product.image.url);
+  }
+}
+
 function render(product) {
   // Both the tab title and the breadcrumb come from the product itself.
   document.title = `${product.title} | Aurora`;
   breadcrumbTitle.textContent = product.title;
+  updateMetaTags(product);
 
   container.innerHTML = "";
 
