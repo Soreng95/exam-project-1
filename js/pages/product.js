@@ -8,6 +8,7 @@
 import { getProduct } from "../api.js";
 import { formatPrice, getEffectivePrice, hasDiscount, formatRating } from "../format.js";
 import { createShareButton } from "../components/share-button.js";
+import { createAddToCart } from "../components/add-to-cart.js";
 
 const container = document.querySelector("[data-product-detail]");
 const breadcrumbTitle = document.querySelector("[data-breadcrumb-title]");
@@ -129,6 +130,7 @@ function render(product) {
     info.append(buildTags(product.tags));
   }
 
+  info.append(createAddToCart(product));
   info.append(createShareButton());
 
   container.append(info);

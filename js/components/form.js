@@ -29,6 +29,30 @@ export function clearFieldErrors(form) {
   }
 }
 
+/**
+ * Finds the field's help text, or makes one.
+ *
+ * Not every field has a hint to start with - a login password has nothing
+ * useful to say until it is wrong - and a field that turns red without
+ * saying why is no help, so the element is created when it is needed.
+ */
+function helpTextFor(field, input) {
+  const existing = field.querySelector(".field__help");
+
+  if (existing) {
+    return existing;
+  }
+
+  const help = document.createElement("p");
+  help.className = "field__help";
+  help.id = `${input.name}-help`;
+  field.append(help);
+
+  // Joining it to the input is what makes a screen reader read the message.
+  input.setAttribute("aria-describedby", help.id);
+  return help;
+}
+
 export function showFieldErrors(form, errors) {
   let firstBadInput = null;
 
@@ -43,12 +67,10 @@ export function showFieldErrors(form, errors) {
     field.classList.add("field--error");
     input.setAttribute("aria-invalid", "true");
 
-    const help = field.querySelector(".field__help");
-    if (help) {
-      // Remember the hint so it can go back when the error clears.
-      help.dataset.hint ??= help.textContent;
-      help.textContent = message;
-    }
+    const help = helpTextFor(field, input);
+    // Remember the hint so it can go back when the error clears.
+    help.dataset.hint ??= help.textContent;
+    help.textContent = message;
 
     firstBadInput ??= input;
   }
