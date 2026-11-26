@@ -17,11 +17,12 @@
     <link rel="stylesheet" href="css/components.css" />
   </head>
   <body>
-    <a class="visually-hidden" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
       <div class="site-header__inner layout">
-        <button class="site-header__icon-button site-header__menu-toggle" type="button" aria-label="Open menu">
+        <button class="site-header__icon-button site-header__menu-toggle" type="button"
+                aria-label="Menu" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <path d="M3 6h18M3 12h18M3 18h18" />
           </svg>
@@ -35,7 +36,7 @@
           <span class="logo__wordmark">Aurora</span>
         </a>
 
-        <nav class="site-header__nav" aria-label="Main">
+        <nav class="site-header__nav" id="main-nav" aria-label="Main">
           <ul class="site-header__nav-list">
             <li><a class="site-header__nav-link" href="index.html">All products</a></li>
             <li><a class="site-header__nav-link" href="cart/index.html">Cart</a></li>

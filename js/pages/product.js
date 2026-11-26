@@ -12,6 +12,7 @@ import { createAddToCart } from "../components/add-to-cart.js";
 
 const container = document.querySelector("[data-product-detail]");
 const breadcrumbTitle = document.querySelector("[data-breadcrumb-title]");
+const pageTitle = document.querySelector("[data-product-title]");
 
 function showMessage(text, variant) {
   container.innerHTML = "";
@@ -133,6 +134,7 @@ function render(product) {
   // Both the tab title and the breadcrumb come from the product itself.
   document.title = `${product.title} | Aurora`;
   breadcrumbTitle.textContent = product.title;
+  pageTitle.textContent = product.title;
   updateMetaTags(product);
 
   container.innerHTML = "";
@@ -148,10 +150,6 @@ function render(product) {
 
   const info = document.createElement("div");
   info.className = "product-detail__info";
-
-  const title = document.createElement("h1");
-  title.textContent = product.title;
-  info.append(title);
 
   info.append(buildPrices(product));
 

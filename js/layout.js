@@ -43,8 +43,31 @@ function updateAccountLink() {
   });
 }
 
+/**
+ * Opens the navigation on small screens.
+ *
+ * The button used to announce a menu it could not open. aria-expanded tells a
+ * screen reader which state it is in, and aria-controls in the markup says
+ * which element it belongs to.
+ */
+function setUpMenuToggle() {
+  const button = document.querySelector("[data-menu-toggle]");
+  const nav = document.querySelector("#main-nav");
+
+  if (!button || !nav) {
+    return;
+  }
+
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    nav.classList.toggle("site-header__nav--open", !open);
+  });
+}
+
 updateCartCount();
 updateAccountLink();
+setUpMenuToggle();
 
 // cart.js fires this after every write.
 window.addEventListener("cart:changed", updateCartCount);
