@@ -69,3 +69,34 @@ export function validateLogin({ email, password }) {
 
   return errors;
 }
+
+// Norwegian postcodes are always four digits.
+const POSTCODE = /^\d{4}$/;
+
+/**
+ * Delivery details. The payment choice is not checked because the radio group
+ * always has one selected, and the brief asks for the form only.
+ */
+export function validateCheckout({ fullName, address, postcode, city }) {
+  const errors = {};
+
+  if (!fullName) {
+    errors.fullName = "Enter your full name";
+  }
+
+  if (!address) {
+    errors.address = "Enter your street address";
+  }
+
+  if (!postcode) {
+    errors.postcode = "Enter your postcode";
+  } else if (!POSTCODE.test(postcode)) {
+    errors.postcode = "A Norwegian postcode is four digits";
+  }
+
+  if (!city) {
+    errors.city = "Enter your city";
+  }
+
+  return errors;
+}
