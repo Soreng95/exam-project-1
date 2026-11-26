@@ -214,3 +214,94 @@
     gap: var(--spacing-3xl);
   }
 }
+
+/* --- Status messages ------------------------------------------------------ */
+
+.status {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+}
+
+.status--loading {
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+}
+
+.status--error {
+  background-color: var(--color-feedback-error-bg);
+  color: var(--color-text-error);
+}
+
+/* --- Product grid --------------------------------------------------------- */
+
+/* auto-fill with a minimum keeps the columns responsive without a media
+   query for every breakpoint. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* --- Product card --------------------------------------------------------- */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-page);
+  box-shadow: var(--elevation-card);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-bg-muted);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  /* Lets the price sit at the bottom when titles wrap to different heights. */
+  flex: 1;
+}
+
+.product-card__title {
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  font-weight: 500;
+}
+
+.product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__title a:hover {
+  text-decoration: underline;
+}
+
+.product-card__prices {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+  margin-top: auto;
+}
+
+.product-card__price {
+  font-size: var(--font-size-h3);
+  line-height: var(--font-line-height-h3);
+  font-weight: 600;
+}
+
+.product-card__price-was {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
