@@ -4,20 +4,94 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Products | Aurora</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
   </head>
   <body>
-    <header>
-      <a href="index.html">Aurora</a>
+    <a class="visually-hidden" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner layout">
+        <button class="site-header__icon-button site-header__menu-toggle" type="button" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M1.82 14a12.18 12.18 0 0 1 24.36 0" stroke="var(--color-primary-default)" stroke-width="3.64" />
+            <path d="M7.2 14a6.8 6.8 0 0 1 13.6 0" stroke="var(--violet-400)" stroke-width="3.4" />
+          </svg>
+          <span class="logo__wordmark">Aurora</span>
+        </a>
+
+        <nav class="site-header__nav" aria-label="Main">
+          <ul class="site-header__nav-list">
+            <li><a class="site-header__nav-link" href="index.html">All products</a></li>
+            <li><a class="site-header__nav-link" href="cart/index.html">Cart</a></li>
+            <li><a class="site-header__nav-link" href="account/login.html">Log in</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="site-header__icon-button" href="cart/index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2.5 3.5H5l2.3 11h10.9l2-7.5H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="9" cy="19" r="1.4" fill="currentColor" />
+              <circle cx="17.2" cy="19" r="1.4" fill="currentColor" />
+            </svg>
+            <span class="badge site-header__cart-count" data-cart-count hidden>0</span>
+            <span class="visually-hidden">Cart</span>
+          </a>
+        </div>
+      </div>
     </header>
 
-    <main>
+    <main id="main" class="page-main layout">
       <h1>Products</h1>
       <p>Product feed goes here.</p>
     </main>
 
-    <footer>
-      <p>Aurora</p>
+    <footer class="site-footer">
+      <div class="layout">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <a class="logo" href="index.html">
+              <svg class="logo__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M1.82 14a12.18 12.18 0 0 1 24.36 0" stroke="var(--color-primary-default)" stroke-width="3.64" />
+            <path d="M7.2 14a6.8 6.8 0 0 1 13.6 0" stroke="var(--violet-400)" stroke-width="3.4" />
+          </svg>
+              <span class="logo__wordmark">Aurora</span>
+            </a>
+            <p class="site-footer__blurb">Everyday things, chosen carefully.</p>
+          </div>
+
+          <div class="site-footer__columns">
+            <div>
+              <h2 class="site-footer__heading">Shop</h2>
+              <ul class="site-footer__links">
+                <li><a class="site-footer__link" href="index.html">All products</a></li>
+                <li><a class="site-footer__link" href="cart/index.html">Cart</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="site-footer__heading">Account</h2>
+              <ul class="site-footer__links">
+                <li><a class="site-footer__link" href="account/login.html">Log in</a></li>
+                <li><a class="site-footer__link" href="account/register.html">Create account</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr class="site-footer__rule" />
+
+        <p class="site-footer__legal">
+          &copy; 2026 Aurora. A student project for Noroff &mdash; not a real shop.
+        </p>
+      </div>
     </footer>
   </body>
 </html>
