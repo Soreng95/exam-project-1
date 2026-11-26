@@ -4,8 +4,17 @@
 
 import { getProducts } from "../api.js";
 import { createProductCard } from "../components/product-card.js";
+import { renderCarousel } from "../components/carousel.js";
 
 const container = document.querySelector("[data-product-feed]");
+const carouselRoot = document.querySelector("[data-carousel]");
+
+// The brief asks for a rotation of three products.
+const CAROUSEL_SIZE = 3;
+
+function productHref(product) {
+  return `product/index.html?id=${encodeURIComponent(product.id)}`;
+}
 
 function showMessage(text, variant) {
   container.innerHTML = "";
@@ -23,8 +32,7 @@ function renderGrid(products) {
   grid.className = "product-grid";
 
   for (const product of products) {
-    const href = `product/index.html?id=${encodeURIComponent(product.id)}`;
-    grid.append(createProductCard(product, href));
+    grid.append(createProductCard(product, productHref(product)));
   }
 
   container.append(grid);
@@ -40,6 +48,7 @@ async function loadProducts() {
     }
 
     renderGrid(products);
+    renderCarousel(carouselRoot, products.slice(0, CAROUSEL_SIZE), productHref);
   } catch (error) {
     showMessage(`Could not load the products. ${error.message}`, "error");
   }

@@ -305,3 +305,105 @@
   color: var(--color-text-muted);
   text-decoration: line-through;
 }
+
+/* --- Button --------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.button--primary {
+  background-color: var(--color-primary-default);
+  color: var(--color-primary-on);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.button--secondary {
+  background-color: var(--color-bg-page);
+  border-color: var(--color-border-default);
+  color: var(--color-text-primary);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+/* --- Carousel ------------------------------------------------------------- */
+
+.carousel {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.carousel__track {
+  list-style: none;
+  padding: 0;
+}
+
+.carousel__slide {
+  display: grid;
+  gap: var(--spacing-lg);
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-subtle);
+  /* A short fade so moving between products is not an abrupt swap. The
+     reduced motion rule in base.css turns this off when asked. */
+  animation: carousel-fade 200ms ease;
+}
+
+@keyframes carousel-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.carousel__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.carousel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.carousel__title {
+  font-size: var(--font-size-h2);
+  line-height: var(--font-line-height-h2);
+}
+
+.carousel__price {
+  font-size: var(--font-size-h3);
+  line-height: var(--font-line-height-h3);
+  font-weight: 600;
+}
+
+.carousel__controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .carousel__slide {
+    grid-template-columns: 1fr 1fr;
+  }
+}
