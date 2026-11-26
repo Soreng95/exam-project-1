@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Aurora — design tokens
+   Generated from the Figma file's variable collections. The names here match
+   the Figma variable names one-to-one, so a token renamed in one place is
+   findable in the other.
+   Figma: https://www.figma.com/design/87HCXBjMpy6Fxr662rNFpv/Aurora
+   ========================================================================== */
+
+:root {
+  /* --- Primitives -------------------------------------------------------
+     Raw hues. Never reference these directly in component CSS; go through a
+     semantic token below so the whole site can be recoloured from one place. */
+  --violet-50:  #faf2fd;
+  --violet-100: #f2defa;
+  --violet-200: #e4bdf5;
+  --violet-300: #d08fec;
+  --violet-400: #b65fdf;
+  --violet-500: #9e3bce;
+  --violet-600: #8c28be;
+  --violet-700: #71209a;
+  --violet-800: #561876;
+  --violet-900: #3a1050;
+
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f8f9fa;
+  --neutral-100: #f1f3f5;
+  --neutral-200: #e6e8eb;
+  --neutral-300: #cfd4d9;
+  --neutral-400: #9ba3ab;
+  --neutral-500: #6b7480;
+  --neutral-600: #4c545e;
+  --neutral-700: #343a42;
+  --neutral-800: #21262b;
+  --neutral-900: #12151a;
+
+  --green-50:  #ecfdf3;
+  --green-600: #0f7a48;
+  --red-50:    #fef3f2;
+  --red-600:   #b42318;
+  --amber-50:  #fffaeb;
+  --amber-600: #b54708;
+
+  /* Hero gradient stops, taken from tickettoken.no. See D15. */
+  --wash-pink:  #ffccee;
+  --wash-lilac: #d9baf7;
+  --wash-blue:  #d6d6f5;
+
+  /* --- Colour (semantic) ------------------------------------------------ */
+  --color-bg-page:    var(--neutral-0);
+  --color-bg-subtle:  var(--neutral-50);
+  --color-bg-muted:   var(--neutral-100);
+  --color-bg-inverse: var(--neutral-900);
+
+  --color-text-primary:   var(--neutral-900);
+  --color-text-secondary: var(--neutral-500);
+  --color-text-muted:     var(--neutral-400);
+  --color-text-inverse:   var(--neutral-0);
+  --color-text-accent:    var(--violet-600);
+  --color-text-error:     var(--red-600);
+  --color-text-success:   var(--green-600);
+
+  --color-border-subtle:  var(--neutral-200);
+  --color-border-default: var(--neutral-300);
+  --color-border-strong:  var(--neutral-400);
+  --color-border-accent:  var(--violet-600);
+  --color-border-error:   var(--red-600);
+
+  --color-primary-default: var(--violet-600);
+  --color-primary-hover:   var(--violet-700);
+  --color-primary-active:  var(--violet-800);
+  --color-primary-subtle:  var(--violet-50);
+  --color-primary-on:      var(--neutral-0);
+
+  --color-feedback-error-bg:     var(--red-50);
+  --color-feedback-success-bg:   var(--green-50);
+  --color-feedback-warning-bg:   var(--amber-50);
+  --color-feedback-warning-text: var(--amber-600);
+
+  /* --- Spacing (4px base) ----------------------------------------------- */
+  --spacing-3xs: 2px;
+  --spacing-2xs: 4px;
+  --spacing-xs:  8px;
+  --spacing-sm:  12px;
+  --spacing-md:  16px;
+  --spacing-lg:  24px;
+  --spacing-xl:  32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* --- Radius ------------------------------------------------------------ */
+  --radius-none: 0;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-pill: 999px;
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-family-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --font-size-display: 40px;
+  --font-size-h1:      32px;
+  --font-size-h2:      24px;
+  --font-size-h3:      20px;
+  --font-size-body-lg: 18px;
+  --font-size-body:    16px;
+  --font-size-body-sm: 14px;
+  --font-size-caption: 12px;
+
+  --font-line-height-display: 48px;
+  --font-line-height-h1:      40px;
+  --font-line-height-h2:      32px;
+  --font-line-height-h3:      28px;
+  --font-line-height-body-lg: 28px;
+  --font-line-height-body:    24px;
+  --font-line-height-body-sm: 20px;
+  --font-line-height-caption: 16px;
+
+  /* --- Elevation ---------------------------------------------------------
+     Shadows cannot be Figma variables, so these mirror the two effect styles. */
+  --elevation-card:   0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.06);
+  --elevation-raised: 0 8px 24px -4px rgb(0 0 0 / 0.10);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --layout-max-width: 1200px;
+}
+
+/* ==========================================================================
+   Reset — only what this project actually needs.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3, h4,
+p, figure, blockquote, ul, ol, dl, dd {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Respect a user's reduced-motion preference — the carousel animates. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Base element styles
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--font-size-h1); line-height: var(--font-line-height-h1); }
+h2 { font-size: var(--font-size-h2); line-height: var(--font-line-height-h2); }
+h3 { font-size: var(--font-size-h3); line-height: var(--font-line-height-h3); }
+
+a {
+  color: var(--color-text-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* One visible focus style for every interactive element, so keyboard users
+   never lose their place. */
+:focus-visible {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
