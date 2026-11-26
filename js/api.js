@@ -4,10 +4,11 @@
  * Docs: https://docs.noroff.dev/docs/v2/basic/online-shop
  */
 
-import { get } from "./http.js";
+import { get, post } from "./http.js";
 
 const ENDPOINTS = {
   products: "/online-shop",
+  register: "/auth/register",
 };
 
 export function getProducts() {
@@ -16,4 +17,14 @@ export function getProducts() {
 
 export function getProduct(id) {
   return get(`${ENDPOINTS.products}/${id}`);
+}
+
+/**
+ * Creates the account.
+ *
+ * This does not return an access token - the API only sends back the new
+ * profile - so registering does not sign anyone in.
+ */
+export function registerUser({ name, email, password }) {
+  return post(ENDPOINTS.register, { name, email, password });
 }

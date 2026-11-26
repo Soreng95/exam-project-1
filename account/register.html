@@ -51,7 +51,38 @@
 
     <main id="main" class="page-main layout">
       <h1>Create account</h1>
-      <p>Register form goes here.</p>
+      <p>You need an account to buy anything from Aurora.</p>
+
+      <!-- novalidate so our own messages are shown instead of the browser's,
+           which cannot explain the stud.noroff.no rule. -->
+      <form data-register-form novalidate>
+        <div class="field">
+          <label class="field__label" for="name">Username</label>
+          <input class="field__input" id="name" name="name" type="text"
+                 autocomplete="username" aria-describedby="name-help" required />
+          <p class="field__help" id="name-help">Letters, numbers and underscores only</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Email address</label>
+          <input class="field__input" id="email" name="email" type="email"
+                 autocomplete="email" aria-describedby="email-help" required />
+          <p class="field__help" id="email-help">Use your @stud.noroff.no address</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="field__input" id="password" name="password" type="password"
+                 autocomplete="new-password" aria-describedby="password-help" required />
+          <p class="field__help" id="password-help">At least 8 characters</p>
+        </div>
+
+        <div data-form-status></div>
+
+        <button class="button button--primary" type="submit">Create account</button>
+      </form>
+
+      <p>Already have an account? <a href="login.html">Log in</a>.</p>
     </main>
 
     <footer class="site-footer">
@@ -94,5 +125,6 @@
       </div>
     </footer>
     <script type="module" src="../js/layout.js"></script>
+    <script type="module" src="../js/pages/register.js"></script>
   </body>
 </html>
