@@ -38,3 +38,14 @@ export function hasDiscount(product) {
 export function getEffectivePrice(product) {
   return product.discountedPrice;
 }
+
+/**
+ * Products with no rating come back as 0, which is worth saying out loud
+ * rather than showing an empty row of stars.
+ */
+export function formatRating(rating) {
+  if (!rating) {
+    return "No rating yet";
+  }
+  return `${rating} out of 5`;
+}
