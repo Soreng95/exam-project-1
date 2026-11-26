@@ -9,6 +9,7 @@ import { get, post } from "./http.js";
 const ENDPOINTS = {
   products: "/online-shop",
   register: "/auth/register",
+  login: "/auth/login",
 };
 
 export function getProducts() {
@@ -27,4 +28,9 @@ export function getProduct(id) {
  */
 export function registerUser({ name, email, password }) {
   return post(ENDPOINTS.register, { name, email, password });
+}
+
+/** Returns the profile together with an accessToken. */
+export function loginUser({ email, password }) {
+  return post(ENDPOINTS.login, { email, password });
 }
