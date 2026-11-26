@@ -51,7 +51,28 @@
 
     <main id="main" class="page-main layout">
       <h1>Log in</h1>
-      <p>Login form goes here.</p>
+      <p>Log in to add products to your cart and buy them.</p>
+
+      <form data-login-form novalidate>
+        <div class="field">
+          <label class="field__label" for="email">Email address</label>
+          <input class="field__input" id="email" name="email" type="email"
+                 autocomplete="email" aria-describedby="email-help" required />
+          <p class="field__help" id="email-help">Use your @stud.noroff.no address</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="field__input" id="password" name="password" type="password"
+                 autocomplete="current-password" required />
+        </div>
+
+        <div data-form-status></div>
+
+        <button class="button button--primary" type="submit">Log in</button>
+      </form>
+
+      <p>No account yet? <a href="register.html">Create one</a>.</p>
     </main>
 
     <footer class="site-footer">
@@ -94,5 +115,6 @@
       </div>
     </footer>
     <script type="module" src="../js/layout.js"></script>
+    <script type="module" src="../js/pages/login.js"></script>
   </body>
 </html>

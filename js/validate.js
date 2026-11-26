@@ -51,3 +51,21 @@ export function validateRegister({ name, email, password }) {
 
   return errors;
 }
+
+export function validateLogin({ email, password }) {
+  const errors = {};
+
+  if (!email) {
+    errors.email = "Enter your email address";
+  } else if (!isValidNoroffEmail(email)) {
+    errors.email = "Use your @stud.noroff.no address";
+  }
+
+  // No length rule here. The password was set when the account was made, so
+  // the only authority on whether it is right is the API.
+  if (!password) {
+    errors.password = "Enter your password";
+  }
+
+  return errors;
+}

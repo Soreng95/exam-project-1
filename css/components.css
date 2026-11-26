@@ -234,6 +234,11 @@
   color: var(--color-text-error);
 }
 
+.status--success {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-text-success);
+}
+
 /* --- Product grid --------------------------------------------------------- */
 
 /* auto-fill with a minimum keeps the columns responsive without a media
