@@ -52,6 +52,22 @@
     <main id="main" class="page-main layout">
       <h1>Products</h1>
 
+      <section class="carousel" aria-label="Featured products" data-carousel>
+        <ul class="carousel__track" data-carousel-track></ul>
+
+        <div class="carousel__controls">
+          <button class="button button--secondary" type="button" data-carousel-previous>
+            Previous
+          </button>
+          <button class="button button--secondary" type="button" data-carousel-next>
+            Next
+          </button>
+        </div>
+
+        <!-- Announces the slide change without moving focus. -->
+        <p class="visually-hidden" role="status" data-carousel-status></p>
+      </section>
+
       <div data-product-feed>
         <p class="status status--loading" role="status">Loading products&hellip;</p>
       </div>
