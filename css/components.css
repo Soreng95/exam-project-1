@@ -638,3 +638,95 @@
   /* The icon sits on the text baseline rather than floating above it. */
   align-items: center;
 }
+
+/* --- Payment demonstration ------------------------------------------------ */
+
+.payment {
+  width: min(520px, calc(100vw - var(--spacing-xl)));
+  padding: var(--spacing-xl);
+  border: 0;
+  border-radius: var(--radius-none);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  box-shadow: var(--elevation-raised);
+}
+
+/* ::backdrop cannot see the page's custom properties, so this one value is
+   written out rather than tokenised. */
+.payment::backdrop {
+  background-color: rgb(18 21 26 / 0.45);
+}
+
+/* Said first and plainly, so nobody can mistake this for a real checkout. */
+.payment__notice {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-feedback-warning-bg);
+  color: var(--color-feedback-warning-text);
+  font-size: var(--font-size-caption);
+  line-height: var(--font-line-height-caption);
+  letter-spacing: 0.04em;
+}
+
+.payment__heading {
+  margin-top: var(--spacing-md);
+}
+
+.payment__intro {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.payment__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  padding: 0;
+  list-style: none;
+}
+
+.payment__step {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+}
+
+.payment__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-text-accent);
+  font-size: var(--font-size-body-sm);
+  font-weight: 500;
+}
+
+.payment__copy {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.payment__copy strong {
+  display: block;
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.payment__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.payment__actions .button {
+  flex: 1;
+}
