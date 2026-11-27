@@ -17,6 +17,8 @@ function buildSlide(product, href) {
   image.className = "carousel__image";
   image.src = product.image?.url ?? "";
   image.alt = product.image?.alt || product.title;
+  // The carousel is the first thing on the page, so this one is eager.
+  image.loading = "eager";
   slide.append(image);
 
   const body = document.createElement("div");
