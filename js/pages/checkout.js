@@ -13,6 +13,7 @@ import { validateCheckout } from "../validate.js";
 import { readForm, showFieldErrors, clearFieldErrors } from "../components/form.js";
 
 const form = document.querySelector("[data-checkout-form]");
+const paymentDialog = document.querySelector("[data-payment-dialog]");
 const status = document.querySelector("[data-form-status]");
 const summary = document.querySelector("[data-order-summary]");
 const submitButton = form.querySelector("button[type='submit']");
@@ -89,6 +90,16 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  // The details are good, so show what paying would involve before finishing.
+  // showModal gives the focus trap and Escape handling for free.
+  paymentDialog.returnValue = "";
+  paymentDialog.showModal();
+});
+
+/** Finishes the order. Only reached from the dialog. */
+function placeOrder() {
+  const values = readForm(form);
+
   submitButton.disabled = true;
   showStatus("Placing your order…", "loading");
 
@@ -105,6 +116,16 @@ form.addEventListener("submit", (event) => {
 
   clearCart();
   window.location.href = "../success/index.html";
+}
+
+document.querySelector("[data-payment-confirm]").addEventListener("click", () => {
+  paymentDialog.close();
+  placeOrder();
+});
+
+document.querySelector("[data-payment-cancel]").addEventListener("click", () => {
+  // Closing changes nothing. The cart and the form are left as they were.
+  paymentDialog.close();
 });
 
 renderSummary();

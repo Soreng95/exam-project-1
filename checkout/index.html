@@ -109,6 +109,58 @@
         <h2 id="order-heading">Your order</h2>
         <div data-order-summary></div>
       </aside>
+
+      <!-- Native dialog, so focus trapping and Escape come from the browser
+           rather than from us. Nothing here charges anything. -->
+      <dialog class="payment" data-payment-dialog aria-labelledby="payment-heading">
+        <p class="payment__notice">DEMONSTRATION &mdash; no payment is taken</p>
+
+        <h2 class="payment__heading" id="payment-heading">How paying would work</h2>
+
+        <p class="payment__intro">
+          The Noroff API has no payment or order endpoint, so this shows what the shop
+          would send to a real payment provider.
+        </p>
+
+        <ol class="payment__steps">
+          <li class="payment__step">
+            <span class="payment__number" aria-hidden="true">1</span>
+            <span class="payment__copy">
+              <strong>Start the payment</strong>
+              The browser sends the cart total and currency to our server. Card details
+              are never part of this.
+            </span>
+          </li>
+          <li class="payment__step">
+            <span class="payment__number" aria-hidden="true">2</span>
+            <span class="payment__copy">
+              <strong>Collect the card</strong>
+              The provider&rsquo;s own fields take the card number, so it never reaches
+              our code.
+            </span>
+          </li>
+          <li class="payment__step">
+            <span class="payment__number" aria-hidden="true">3</span>
+            <span class="payment__copy">
+              <strong>Confirm it</strong>
+              The provider charges the card and tells the browser whether it worked.
+            </span>
+          </li>
+          <li class="payment__step">
+            <span class="payment__number" aria-hidden="true">4</span>
+            <span class="payment__copy">
+              <strong>Record the order</strong>
+              Our server checks the result with the provider before marking the order
+              paid.
+            </span>
+          </li>
+        </ol>
+
+        <div class="payment__actions">
+          <button class="button button--secondary" type="button" data-payment-cancel>Cancel</button>
+          <button class="button button--primary" type="button" data-payment-confirm>Pay now</button>
+        </div>
+      </dialog>
     </main>
 
     <footer class="site-footer">
