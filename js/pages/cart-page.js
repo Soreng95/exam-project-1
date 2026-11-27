@@ -45,6 +45,7 @@ function buildLine(item) {
   image.src = item.image;
   // Decorative here; the title right next to it already names the product.
   image.alt = "";
+  image.loading = "lazy";
   line.append(image);
 
   const title = document.createElement("h2");
