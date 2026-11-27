@@ -50,7 +50,7 @@ async function loadProducts() {
     renderGrid(products);
     renderCarousel(carouselRoot, products.slice(0, CAROUSEL_SIZE), productHref);
   } catch (error) {
-    showMessage(`Could not load the products. ${error.message}`, "error");
+    showMessage(error.message, "error");
   }
 }
 
