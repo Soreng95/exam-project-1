@@ -184,7 +184,15 @@ async function loadProduct() {
   try {
     render(await getProduct(id));
   } catch (error) {
-    showMessage(`Could not load this product. ${error.message}`, "error");
+    // 400 means the id in the address is malformed, 404 means it matched
+    // nothing. Either way the person needs the same thing: go and pick again.
+    const wrongProduct = error.status === 400 || error.status === 404;
+    showMessage(
+      wrongProduct
+        ? "We could not find that product. It may have been removed. Go back to the shop and choose another."
+        : error.message,
+      "error"
+    );
   }
 }
 
