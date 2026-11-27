@@ -58,10 +58,15 @@
       </div>
     </header>
 
-    <main id="main" class="page-main layout">
-      <h1>Products</h1>
+    <main id="main" class="page-main page-main--flush">
+      <section class="hero">
+        <div class="layout">
+          <h1>Everything for the home</h1>
+          <p>Carefully chosen pieces for everyday life, delivered across Norway.</p>
+        </div>
+      </section>
 
-      <section class="carousel" aria-label="Featured products" data-carousel>
+      <section class="carousel layout" aria-label="Featured products" data-carousel>
         <ul class="carousel__track" data-carousel-track></ul>
 
         <div class="carousel__controls">
@@ -77,7 +82,7 @@
         <p class="visually-hidden" role="status" data-carousel-status></p>
       </section>
 
-      <div data-product-feed>
+      <div class="layout" data-product-feed>
         <p class="status status--loading" role="status">Loading products&hellip;</p>
       </div>
     </main>
