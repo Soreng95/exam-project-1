@@ -16,6 +16,19 @@ export function createProductCard(product, href) {
   const card = document.createElement("article");
   card.className = "product-card";
 
+  // The card is two layers: this outer panel and an inner bordered box. The
+  // 4px gap between them is what reads as two stacked cards.
+  const inner = document.createElement("div");
+  inner.className = "product-card__inner";
+  card.append(inner);
+
+  if (hasDiscount(product)) {
+    const sale = document.createElement("p");
+    sale.className = "sale-tag";
+    sale.textContent = "SALE";
+    inner.append(sale);
+  }
+
   // The whole thumbnail is a link, which the brief asks for.
   const imageLink = document.createElement("a");
   imageLink.href = href;
@@ -28,7 +41,7 @@ export function createProductCard(product, href) {
   image.alt = product.image?.alt || product.title;
   image.loading = "lazy";
   imageLink.append(image);
-  card.append(imageLink);
+  inner.append(imageLink);
 
   const body = document.createElement("div");
   body.className = "product-card__body";
@@ -63,6 +76,6 @@ export function createProductCard(product, href) {
   }
 
   body.append(prices);
-  card.append(body);
+  inner.append(body);
   return card;
 }

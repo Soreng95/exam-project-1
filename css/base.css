@@ -33,6 +33,17 @@
   --neutral-800: #21262b;
   --neutral-900: #12151a;
 
+  --magenta-50:  #fdf0f7;
+  --magenta-100: #fadcee;
+  --magenta-200: #f4b8dc;
+  --magenta-300: #ec8ac4;
+  --magenta-400: #df55a6;
+  --magenta-500: #cc2f89;
+  --magenta-600: #b3177a;
+  --magenta-700: #8f1262;
+  --magenta-800: #6b0e4a;
+  --magenta-900: #470932;
+
   --green-50:  #ecfdf3;
   --green-600: #0f7a48;
   --red-50:    #fef3f2;
@@ -50,6 +61,8 @@
   --color-bg-subtle:  var(--neutral-50);
   --color-bg-muted:   var(--neutral-100);
   --color-bg-inverse: var(--neutral-900);
+  /* Darker than both the page and a product photo, so the card edge shows. */
+  --color-bg-sunken:  var(--neutral-200);
 
   --color-text-primary:   var(--neutral-900);
   /* Darkened so it clears 4.5:1 on bg-subtle as well as on bg-page. */
@@ -73,6 +86,11 @@
   --color-primary-active:  var(--violet-800);
   --color-primary-subtle:  var(--violet-50);
   --color-primary-on:      var(--neutral-0);
+
+  --color-secondary-default: var(--magenta-600);
+  --color-secondary-hover:   var(--magenta-700);
+  --color-secondary-subtle:  var(--magenta-50);
+  --color-secondary-on:      var(--neutral-0);
 
   --color-feedback-error-bg:     var(--red-50);
   --color-feedback-success-bg:   var(--green-50);
@@ -123,6 +141,13 @@
      Shadows cannot be Figma variables, so these mirror the two effect styles. */
   --elevation-card:   0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.06);
   --elevation-raised: 0 8px 24px -4px rgb(0 0 0 / 0.10);
+  /* Four shadows rather than one blur, so the falloff reads as a raised edge.
+     The inset line along the top is what sells it. */
+  --elevation-button:
+    0 4px 8px -1px rgb(0 0 0 / 0.10),
+    0 2px 4px 0 rgb(0 0 0 / 0.09),
+    0 1px 2px 0 rgb(0 0 0 / 0.08),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.25);
 
   /* --- Layout ------------------------------------------------------------ */
   --layout-max-width: 1200px;

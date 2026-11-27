@@ -18,6 +18,38 @@
   padding-block: var(--spacing-xl);
 }
 
+/* --- Hero ----------------------------------------------------------------- */
+
+.hero {
+  padding-block: var(--spacing-2xl);
+  text-align: center;
+  /* The three wash tokens, which come from the gradient on tickettoken.no. */
+  background-image: linear-gradient(
+    135deg,
+    var(--wash-pink),
+    var(--wash-lilac),
+    var(--wash-blue)
+  );
+}
+
+.hero p {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--font-line-height-body-lg);
+  color: var(--color-text-secondary);
+}
+
+/* For a page whose first section is full bleed, so it meets the header. */
+.page-main--flush {
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--spacing-3xl);
+  }
+}
+
 /* --- Logo ----------------------------------------------------------------- */
 
 .logo {
@@ -239,7 +271,7 @@
 
 .status {
   padding: var(--spacing-md);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
   font-size: var(--font-size-body-sm);
   line-height: var(--font-line-height-body-sm);
 }
@@ -271,13 +303,44 @@
 
 /* --- Product card --------------------------------------------------------- */
 
+/* Two layers: an outer panel with a 4px gap around an inner bordered card, so
+   the edge reads as two stacked cards rather than one flat box. */
 .product-card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg-page);
+  padding: var(--spacing-2xs);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-none);
+  background-color: var(--color-bg-sunken);
   box-shadow: var(--elevation-card);
+}
+
+.product-card__inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-none);
+  background-color: var(--color-bg-page);
+  /* So the sale tag can sit on the corner of the photo. */
+  position: relative;
+}
+
+/* --- Sale tag ------------------------------------------------------------- */
+
+.sale-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--spacing-3xs) var(--spacing-xs);
+  background-color: var(--color-secondary-default);
+  color: var(--color-secondary-on);
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.06em;
 }
 
 .product-card__image {
@@ -314,7 +377,9 @@
 .product-card__prices {
   display: flex;
   align-items: baseline;
-  gap: var(--spacing-xs);
+  /* Wraps so the original price is not cut off in a two column mobile grid. */
+  flex-wrap: wrap;
+  gap: var(--spacing-3xs) var(--spacing-xs);
   margin-top: auto;
 }
 
@@ -340,12 +405,24 @@
   gap: var(--spacing-xs);
   padding: var(--spacing-sm) var(--spacing-lg);
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-none);
   font-size: var(--font-size-body);
   line-height: var(--font-line-height-body);
   font-weight: 500;
   text-decoration: none;
   transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/* Only the filled styles are raised. A ghost button is meant to sit flat, and
+   a disabled one should not look pressable. */
+.button--primary,
+.button--secondary {
+  box-shadow: var(--elevation-button);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  box-shadow: none;
 }
 
 .button--primary {
@@ -383,7 +460,7 @@
   gap: var(--spacing-lg);
   align-items: center;
   padding: var(--spacing-lg);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-none);
   background-color: var(--color-bg-subtle);
   /* A short fade so moving between products is not an abrupt swap. The
      reduced motion rule in base.css turns this off when asked. */
@@ -400,7 +477,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
 }
 
 .carousel__body {
@@ -463,7 +540,7 @@
 
 .product-detail__image {
   width: 100%;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-none);
 }
 
 .product-detail__info {
@@ -528,7 +605,7 @@
 .review {
   padding: var(--spacing-md);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-none);
 }
 
 .review__author {
