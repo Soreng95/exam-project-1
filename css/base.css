@@ -151,10 +151,19 @@
     inset 0 1px 0 0 rgb(255 255 255 / 0.25);
 
   /* --- Sizes ------------------------------------------------------------- */
+  --size-icon-sm: 16px;
   --size-icon-lg: 28px;
+  --size-thumb-md: 64px;
+  --size-thumb-lg: 80px;
 
   /* --- Layout ------------------------------------------------------------ */
   --layout-max-width: 1200px;
+  /* Column widths from the design frames: login and register, the order
+     confirmation, and the summary boxes beside the cart and the checkout. */
+  --layout-width-narrow:  420px;
+  --layout-width-reading: 620px;
+  --layout-sidebar-sm:    320px;
+  --layout-sidebar-md:    360px;
 }
 
 /* ==========================================================================

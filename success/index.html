@@ -71,11 +71,18 @@
       </div>
     </header>
 
-    <main id="main" class="page-main layout">
-      <h1>Thank you for your order</h1>
-      <p>Your order has been placed.</p>
+    <main id="main" class="page-main layout confirmation">
+      <span class="confirmation__tick" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+          <path d="M24 32.5L29 37.5L40 26.5" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
 
-      <div data-order-details></div>
+      <h1>Thank you for your order</h1>
+      <p class="confirmation__lead">Your order has been placed.</p>
+
+      <div class="confirmation__details" data-order-details></div>
 
       <p class="status status--loading">
         This is a student project. No payment was taken and nothing will be sent.

@@ -71,13 +71,15 @@
       </div>
     </header>
 
-    <main id="main" class="page-main layout">
-      <h1>Create account</h1>
-      <p>You need an account to buy anything from Aurora.</p>
+    <main id="main" class="page-main layout auth">
+      <div class="page-intro">
+        <h1>Create account</h1>
+        <p>You need an account to buy anything from Aurora.</p>
+      </div>
 
       <!-- novalidate so our own messages are shown instead of the browser's,
            which cannot explain the stud.noroff.no rule. -->
-      <form data-register-form novalidate>
+      <form class="form" data-register-form novalidate>
         <div class="field">
           <label class="field__label" for="name">Username</label>
           <input class="field__input" id="name" name="name" type="text"
@@ -99,12 +101,12 @@
           <p class="field__help" id="password-help">At least 8 characters</p>
         </div>
 
-        <div data-form-status></div>
+        <div class="form__status" data-form-status></div>
 
         <button class="button button--primary" type="submit">Create account</button>
       </form>
 
-      <p>Already have an account? <a href="login.html">Log in</a>.</p>
+      <p class="auth__switch">Already have an account? <a href="login.html">Log in</a>.</p>
     </main>
 
     <footer class="site-footer">
