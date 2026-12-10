@@ -80,7 +80,12 @@
       </section>
 
       <section class="carousel layout" aria-label="Featured products" data-carousel>
-        <ul class="carousel__track" data-carousel-track></ul>
+        <ul class="carousel__track" data-carousel-track>
+          <li class="carousel__slide" aria-hidden="true">
+            <div class="carousel__image carousel__image--placeholder"></div>
+            <div class="carousel__body carousel__body--placeholder"></div>
+          </li>
+        </ul>
 
         <div class="carousel__controls">
           <button class="button button--secondary" type="button" data-carousel-previous>

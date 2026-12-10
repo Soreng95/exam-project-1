@@ -24,7 +24,7 @@ function buildSlide(product, href) {
   const body = document.createElement("div");
   body.className = "carousel__body";
 
-  const title = document.createElement("h3");
+  const title = document.createElement("h2");
   title.className = "carousel__title";
   title.textContent = product.title;
   body.append(title);
@@ -48,6 +48,9 @@ export function renderCarousel(root, products, buildHref) {
   const track = root.querySelector("[data-carousel-track]");
   const status = root.querySelector("[data-carousel-status]");
   const carousel = createCarousel(products);
+
+  // Clears the placeholder slide that held the space while loading.
+  track.innerHTML = "";
 
   const slides = products.map((product) => {
     const slide = buildSlide(product, buildHref(product));
