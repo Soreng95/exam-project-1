@@ -71,11 +71,13 @@
       </div>
     </header>
 
-    <main id="main" class="page-main layout">
-      <h1>Log in</h1>
-      <p>Log in to add products to your cart and buy them.</p>
+    <main id="main" class="page-main layout auth">
+      <div class="page-intro">
+        <h1>Log in</h1>
+        <p>Log in to add products to your cart and buy them.</p>
+      </div>
 
-      <form data-login-form novalidate>
+      <form class="form" data-login-form novalidate>
         <div class="field">
           <label class="field__label" for="email">Email address</label>
           <input class="field__input" id="email" name="email" type="email"
@@ -89,12 +91,12 @@
                  autocomplete="current-password" required />
         </div>
 
-        <div data-form-status></div>
+        <div class="form__status" data-form-status></div>
 
         <button class="button button--primary" type="submit">Log in</button>
       </form>
 
-      <p>No account yet? <a href="register.html">Create one</a>.</p>
+      <p class="auth__switch">No account yet? <a href="register.html">Create one</a>.</p>
     </main>
 
     <footer class="site-footer">

@@ -74,54 +74,56 @@
     <main id="main" class="page-main layout">
       <h1>Checkout</h1>
 
-      <form data-checkout-form novalidate>
-        <h2>Delivery address</h2>
+      <div class="checkout-layout">
+        <aside class="order-summary" aria-labelledby="order-heading">
+          <h2 id="order-heading">Your order</h2>
+          <div data-order-summary></div>
+        </aside>
 
-        <div class="field">
-          <label class="field__label" for="fullName">Full name</label>
-          <input class="field__input" id="fullName" name="fullName" type="text"
-                 autocomplete="name" required />
-        </div>
+        <form class="form checkout-layout__form" data-checkout-form novalidate>
+          <h2>Delivery address</h2>
 
-        <div class="field">
-          <label class="field__label" for="address">Street address</label>
-          <input class="field__input" id="address" name="address" type="text"
-                 autocomplete="address-line1" required />
-        </div>
+          <div class="field">
+            <label class="field__label" for="fullName">Full name</label>
+            <input class="field__input" id="fullName" name="fullName" type="text"
+                   autocomplete="name" required />
+          </div>
 
-        <div class="field">
-          <label class="field__label" for="postcode">Postcode</label>
-          <input class="field__input" id="postcode" name="postcode" type="text"
-                 autocomplete="postal-code" inputmode="numeric" maxlength="4"
-                 aria-describedby="postcode-help" required />
-          <p class="field__help" id="postcode-help">Four digits</p>
-        </div>
+          <div class="field">
+            <label class="field__label" for="address">Street address</label>
+            <input class="field__input" id="address" name="address" type="text"
+                   autocomplete="address-line1" required />
+          </div>
 
-        <div class="field">
-          <label class="field__label" for="city">City</label>
-          <input class="field__input" id="city" name="city" type="text"
-                 autocomplete="address-level2" required />
-        </div>
+          <div class="field">
+            <label class="field__label" for="postcode">Postcode</label>
+            <input class="field__input" id="postcode" name="postcode" type="text"
+                   autocomplete="postal-code" inputmode="numeric" maxlength="4"
+                   aria-describedby="postcode-help" required />
+            <p class="field__help" id="postcode-help">Four digits</p>
+          </div>
 
-        <!-- The brief asks for a payment choice as a form only. Nothing is
-             charged, so the value is recorded and otherwise unused. -->
-        <fieldset class="field">
-          <legend class="field__label">Payment method</legend>
+          <div class="field">
+            <label class="field__label" for="city">City</label>
+            <input class="field__input" id="city" name="city" type="text"
+                   autocomplete="address-level2" required />
+          </div>
 
-          <label><input type="radio" name="payment" value="card" checked /> Card</label>
-          <label><input type="radio" name="payment" value="vipps" /> Vipps</label>
-          <label><input type="radio" name="payment" value="invoice" /> Invoice</label>
-        </fieldset>
+          <!-- The brief asks for a payment choice as a form only. Nothing is
+               charged, so the value is recorded and otherwise unused. -->
+          <fieldset class="choice-group">
+            <legend class="field__label">Payment method</legend>
 
-        <div data-form-status></div>
+            <label class="choice"><input type="radio" name="payment" value="card" checked /> Card</label>
+            <label class="choice"><input type="radio" name="payment" value="vipps" /> Vipps</label>
+            <label class="choice"><input type="radio" name="payment" value="invoice" /> Invoice</label>
+          </fieldset>
 
-        <button class="button button--primary" type="submit">Complete purchase</button>
-      </form>
+          <div class="form__status" data-form-status></div>
 
-      <aside aria-labelledby="order-heading">
-        <h2 id="order-heading">Your order</h2>
-        <div data-order-summary></div>
-      </aside>
+          <button class="button button--primary" type="submit">Complete purchase</button>
+        </form>
+      </div>
 
       <!-- Native dialog, so focus trapping and Escape come from the browser
            rather than from us. Nothing here charges anything. -->

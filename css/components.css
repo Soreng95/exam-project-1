@@ -444,6 +444,17 @@
   background-color: var(--color-bg-subtle);
 }
 
+/* For low-emphasis actions such as Remove, so they never compete with the
+   main button next to them. */
+.button--ghost {
+  background-color: transparent;
+  color: var(--color-text-accent);
+}
+
+.button--ghost:hover {
+  background-color: var(--color-primary-subtle);
+}
+
 /* --- Carousel ------------------------------------------------------------- */
 
 .carousel {
@@ -758,4 +769,383 @@
 
 .payment__actions .button {
   flex: 1;
+}
+
+/* --- Form ----------------------------------------------------------------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Empty until there is something to say, and an empty box would still take
+   up a gap in the column. */
+.form__status:empty {
+  display: none;
+}
+
+/* --- Field ---------------------------------------------------------------- */
+/* Label, input and help text, from the Input component in the design. The
+   error message is written into the help text, so it sits where the hint was. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+}
+
+.field__label {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.field__input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+/* The design's focus state is a 2px accent border. Drawn as an outline over
+   the border, so the field does not grow by a pixel and nudge the page. */
+.field__input:focus-visible {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: -1px;
+  border-radius: var(--radius-md);
+}
+
+.field__input:disabled {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-muted);
+}
+
+.field__help {
+  font-size: var(--font-size-caption);
+  line-height: var(--font-line-height-caption);
+  color: var(--color-text-secondary);
+}
+
+.field--error .field__input {
+  border-color: var(--color-border-error);
+}
+
+/* Red alone would not tell everyone what is wrong, so the message itself
+   replaces the hint and is set a little heavier. */
+.field--error .field__help {
+  color: var(--color-text-error);
+  font-weight: 500;
+}
+
+/* --- Choice group (radio buttons) ----------------------------------------- */
+
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A legend sits outside the flex layout, so it needs its own spacing. */
+.choice-group legend {
+  margin-bottom: var(--spacing-xs);
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Real radio buttons, recoloured, so the keyboard and screen reader
+   behaviour comes from the browser. */
+.choice input {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  margin: 0;
+  accent-color: var(--color-primary-default);
+}
+
+/* --- Page intro ----------------------------------------------------------- */
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.page-intro p {
+  color: var(--color-text-secondary);
+}
+
+/* --- Log in and create account -------------------------------------------- */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: var(--layout-width-narrow);
+}
+
+.auth__switch {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* --- Summary box ---------------------------------------------------------- */
+/* Shared by the cart summary and the order summary at checkout. */
+
+.cart-summary,
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-subtle);
+}
+
+.cart-summary h2,
+.order-summary h2 {
+  font-size: var(--font-size-h3);
+  line-height: var(--font-line-height-h3);
+}
+
+/* --- Order summary (checkout) --------------------------------------------- */
+
+.order-summary__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  list-style: none;
+  padding: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.order-summary__total {
+  font-size: var(--font-size-h3);
+  line-height: var(--font-line-height-h3);
+  font-weight: 600;
+}
+
+/* --- Checkout layout ------------------------------------------------------ */
+/* The summary comes first in the page, so on a phone it is read before the
+   form. On a wide screen it moves to the right-hand column. */
+
+.checkout-layout {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+/* --- Cart ----------------------------------------------------------------- */
+
+.cart-layout {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.cart-count {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.cart-lines {
+  list-style: none;
+  padding: 0;
+}
+
+/* On a phone: picture and text on top, the controls on their own row. */
+.cart-line {
+  display: grid;
+  grid-template-columns: var(--size-thumb-md) 1fr auto;
+  grid-template-areas:
+    "image title    title"
+    "image unit     unit"
+    "image total    total"
+    "quantity quantity remove";
+  column-gap: var(--spacing-sm);
+  row-gap: var(--spacing-3xs);
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-3xs) var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.cart-line__image {
+  grid-area: image;
+  align-self: start;
+  width: var(--size-thumb-md);
+  height: var(--size-thumb-md);
+  object-fit: cover;
+}
+
+.cart-line__title {
+  grid-area: title;
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  font-weight: 500;
+}
+
+.cart-line__unit {
+  grid-area: unit;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.cart-line__total {
+  grid-area: total;
+  font-weight: 500;
+}
+
+.cart-line__quantity {
+  grid-area: quantity;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.cart-line__count {
+  font-weight: 500;
+}
+
+.cart-line .button--ghost {
+  grid-area: remove;
+  justify-self: end;
+  margin-top: var(--spacing-sm);
+}
+
+.cart-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cart-summary__total strong {
+  font-size: var(--font-size-h3);
+  line-height: var(--font-line-height-h3);
+  font-weight: 600;
+}
+
+/* --- Order confirmation --------------------------------------------------- */
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: var(--layout-width-reading);
+  text-align: center;
+}
+
+.confirmation__tick {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-text-success);
+}
+
+.confirmation__lead {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--font-line-height-body-lg);
+  color: var(--color-text-secondary);
+}
+
+.confirmation__details {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacing-md);
+  color: var(--color-text-secondary);
+}
+
+.order-reference {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* The note runs the full width of the column, as in the design. */
+.confirmation .status {
+  align-self: stretch;
+}
+
+/* --- Wide screens --------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .cart-summary,
+  .order-summary {
+    padding: var(--spacing-lg);
+  }
+
+  .cart-summary {
+    gap: var(--spacing-md);
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr var(--layout-sidebar-md);
+    align-items: start;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+  }
+
+  /* Both in the first row: the form on the left, the summary on the right. */
+  .checkout-layout__form {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .order-summary {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr var(--layout-sidebar-sm);
+    align-items: start;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+  }
+
+  /* One row per product: picture, name and price, quantity, total, remove. */
+  .cart-line {
+    grid-template-columns: var(--size-thumb-lg) 1fr auto auto auto;
+    grid-template-areas:
+      "image title quantity total remove"
+      "image unit  quantity total remove";
+    column-gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-3xs);
+  }
+
+  .cart-line__image {
+    align-self: center;
+    width: var(--size-thumb-lg);
+    height: var(--size-thumb-lg);
+  }
+
+  .cart-line__title {
+    align-self: end;
+  }
+
+  .cart-line__unit {
+    align-self: start;
+  }
+
+  .cart-line__quantity,
+  .cart-line .button--ghost {
+    margin-top: 0;
+  }
 }

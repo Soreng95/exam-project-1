@@ -74,20 +74,22 @@
     <main id="main" class="page-main layout">
       <h1>Your cart</h1>
 
-      <div data-cart-contents></div>
+      <div class="cart-layout">
+        <div data-cart-contents></div>
 
-      <!-- Hidden until there is something to total up. -->
-      <aside class="cart-summary" data-cart-summary aria-labelledby="summary-heading" hidden>
-        <h2 id="summary-heading">Summary</h2>
+        <!-- Hidden until there is something to total up. -->
+        <aside class="cart-summary" data-cart-summary aria-labelledby="summary-heading" hidden>
+          <h2 id="summary-heading">Summary</h2>
 
-        <p class="cart-summary__total">
-          <span>Total</span>
-          <strong data-cart-total>&mdash;</strong>
-        </p>
+          <p class="cart-summary__total">
+            <span>Total</span>
+            <strong data-cart-total>&mdash;</strong>
+          </p>
 
-        <a class="button button--primary" href="../checkout/index.html">Go to checkout</a>
-        <button class="button button--ghost" type="button" data-clear-cart>Empty the cart</button>
-      </aside>
+          <a class="button button--primary" href="../checkout/index.html">Go to checkout</a>
+          <button class="button button--ghost" type="button" data-clear-cart>Empty the cart</button>
+        </aside>
+      </div>
     </main>
 
     <footer class="site-footer">
