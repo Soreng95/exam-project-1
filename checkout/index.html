@@ -133,40 +133,41 @@
         <h2 class="payment__heading" id="payment-heading">How paying would work</h2>
 
         <p class="payment__intro">
-          The Noroff API has no payment or order endpoint, so this shows what the shop
-          would send to a real payment provider.
+          The Noroff API has no order or payment endpoint, so this shows how the shop,
+          our server and a payment provider would work together.
         </p>
 
         <ol class="payment__steps">
           <li class="payment__step">
             <span class="payment__number" aria-hidden="true">1</span>
             <span class="payment__copy">
-              <strong>Start the payment</strong>
-              The browser sends the cart total and currency to our server. Card details
-              are never part of this.
+              <strong>Send the order</strong>
+              The browser sends the product IDs and quantities to our server. Never
+              prices, and never card details.
             </span>
           </li>
           <li class="payment__step">
             <span class="payment__number" aria-hidden="true">2</span>
             <span class="payment__copy">
-              <strong>Collect the card</strong>
-              The provider&rsquo;s own fields take the card number, so it never reaches
-              our code.
+              <strong>Create the order</strong>
+              Our server checks stock, sets the prices itself, saves the order and asks
+              the payment provider for a payment link.
             </span>
           </li>
           <li class="payment__step">
             <span class="payment__number" aria-hidden="true">3</span>
             <span class="payment__copy">
-              <strong>Confirm it</strong>
-              The provider charges the card and tells the browser whether it worked.
+              <strong>Pay with the provider</strong>
+              The browser sends the customer to that link, and they pay on the
+              provider&rsquo;s own page.
             </span>
           </li>
           <li class="payment__step">
             <span class="payment__number" aria-hidden="true">4</span>
             <span class="payment__copy">
-              <strong>Record the order</strong>
-              Our server checks the result with the provider before marking the order
-              paid.
+              <strong>Confirm the payment</strong>
+              The provider tells our server the payment went through. Our server marks
+              the order paid, and the shop shows the confirmation.
             </span>
           </li>
         </ol>
