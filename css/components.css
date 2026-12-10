@@ -61,8 +61,8 @@
 }
 
 .logo__mark {
-  width: 28px;
-  height: 28px;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
   flex-shrink: 0;
 }
 
@@ -337,8 +337,8 @@
   padding: var(--spacing-3xs) var(--spacing-xs);
   background-color: var(--color-secondary-default);
   color: var(--color-secondary-on);
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: var(--font-size-overline);
+  line-height: var(--font-line-height-caption);
   font-weight: 500;
   letter-spacing: 0.06em;
 }
@@ -480,6 +480,24 @@
   border-radius: var(--radius-none);
 }
 
+/* Stands in for the first photograph until the products arrive, so the
+   carousel already has its height and the page does not jump. */
+.carousel__image--placeholder {
+  background-color: var(--color-bg-muted);
+}
+
+/* On mobile the text sits under the photograph, so its space is held too:
+   one line of title, the price and the button, plus the gaps between them
+   and the button's own padding. */
+.carousel__body--placeholder {
+  min-height: calc(
+    var(--font-line-height-h2) +
+    var(--font-line-height-h3) +
+    var(--font-line-height-body) +
+    4 * var(--spacing-sm)
+  );
+}
+
 .carousel__body {
   display: flex;
   flex-direction: column;
@@ -545,6 +563,13 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--radius-none);
+}
+
+/* A loaded product is always taller than the screen, so the loading message
+   holds a full screen's height. The footer then starts out of view and does
+   not jump down when the product arrives. */
+.product-detail__placeholder {
+  min-height: 100vh;
 }
 
 .product-detail__info {
@@ -702,8 +727,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
   border-radius: var(--radius-pill);
   background-color: var(--color-primary-subtle);
   color: var(--color-text-accent);

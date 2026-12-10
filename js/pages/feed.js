@@ -43,6 +43,7 @@ async function loadProducts() {
     const products = await getProducts();
 
     if (products.length === 0) {
+      carouselRoot.hidden = true;
       showMessage("There are no products to show right now.", "loading");
       return;
     }
@@ -50,6 +51,8 @@ async function loadProducts() {
     renderGrid(products);
     renderCarousel(carouselRoot, products.slice(0, CAROUSEL_SIZE), productHref);
   } catch (error) {
+    // A carousel with nothing in it would leave buttons that do nothing.
+    carouselRoot.hidden = true;
     showMessage(error.message, "error");
   }
 }
