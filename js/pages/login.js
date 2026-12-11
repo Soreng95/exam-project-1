@@ -3,7 +3,7 @@
  */
 
 import { loginUser } from "../api.js";
-import { saveSession } from "../auth.js";
+import { saveSession, takeLoginNotice } from "../auth.js";
 import { validateLogin } from "../validate.js";
 import { readForm, showFieldErrors, clearFieldErrors } from "../components/form.js";
 
@@ -18,6 +18,26 @@ function showStatus(text, variant) {
   message.setAttribute("role", variant === "error" ? "alert" : "status");
   message.textContent = text;
   status.append(message);
+}
+
+// Only pages listed here are accepted, so a link cannot use ?next= to send
+// someone off to another site the moment they log in.
+const PAGES_AFTER_LOGIN = {
+  checkout: "../checkout/index.html",
+};
+
+function pageAfterLogin() {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return PAGES_AFTER_LOGIN[next] ?? "../index.html";
+}
+
+/** Explains why the user was sent here, if another page said. */
+function showLoginNotice() {
+  const message = takeLoginNotice();
+
+  if (message) {
+    showStatus(message, "loading");
+  }
 }
 
 /**
@@ -54,12 +74,13 @@ form.addEventListener("submit", async (event) => {
 
   try {
     saveSession(await loginUser(values));
-    // Back to the shop, which is where someone who just logged in wants to be.
-    window.location.href = "../index.html";
+    // Back to where they were going, or to the shop.
+    window.location.href = pageAfterLogin();
   } catch (error) {
     showStatus(error.message, "error");
     submitButton.disabled = false;
   }
 });
 
+showLoginNotice();
 greetNewAccount();

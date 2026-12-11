@@ -8,6 +8,7 @@
  */
 
 import { getCart, getCartTotal, clearCart } from "../cart.js";
+import { isLoggedIn, sendToLogin } from "../auth.js";
 import { formatPrice } from "../format.js";
 import { validateCheckout } from "../validate.js";
 import { readForm, showFieldErrors, clearFieldErrors } from "../components/form.js";
@@ -128,4 +129,11 @@ document.querySelector("[data-payment-cancel]").addEventListener("click", () => 
   paymentDialog.close();
 });
 
-renderSummary();
+// Buying needs an account, the same as adding to the cart does. Someone who
+// arrives here logged out, or logs out on this page, is sent to log in and
+// brought straight back.
+if (isLoggedIn()) {
+  renderSummary();
+} else {
+  sendToLogin("Log in to finish your order.", "checkout");
+}

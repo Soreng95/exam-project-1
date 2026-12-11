@@ -3,27 +3,36 @@
  * so a page script never writes fetch() itself.
  */
 
-import { getToken } from "./auth.js";
+import { getToken, clearSession, sendToLogin } from "./auth.js";
 
 export const API_BASE = "https://v2.api.noroff.dev";
 
 /**
- * The token is attached whenever there is one, so a call that needs
- * authentication looks exactly like a public one at the call site.
+ * Only a request that asks for it with { auth: true } carries the token.
  *
- * Nothing the shop currently asks for needs it - products are public and the
- * API has no cart or order endpoint - but storing a token and never sending
- * it would be a trap for whoever adds the first authenticated call.
+ * Nothing the shop asks for today needs one: products are public and the API
+ * has no cart or order endpoint. Sending the token everywhere would hand it to
+ * endpoints that have no use for it, and would make a 401 ambiguous, because
+ * on the login endpoint a 401 means a wrong password, not an expired session.
  */
-function buildHeaders(extra = {}) {
+function buildHeaders(extra = {}, auth = false) {
   const headers = { "Content-Type": "application/json", ...extra };
-  const token = getToken();
 
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+  if (auth) {
+    headers.Authorization = `Bearer ${getToken()}`;
   }
 
   return headers;
+}
+
+/**
+ * The token carries no expiry date, so the browser cannot tell in advance
+ * that it has stopped working. The server's 401 is the only sign, and when it
+ * comes the stored session is no use to anyone.
+ */
+function endSession(message) {
+  clearSession();
+  sendToLogin(message);
 }
 
 /**
@@ -59,15 +68,22 @@ async function handleResponse(response) {
 
 /**
  * @param {string} path Path only, for example "/online-shop"
- * @param {object} [options] Extra fetch options
+ * @param {object} [options] Extra fetch options, plus auth: true for a
+ *   request that needs the user to be logged in
  */
 export async function request(path, options = {}) {
-  const { headers, ...rest } = options;
+  const { headers, auth = false, ...rest } = options;
   let response;
+
+  // No point asking the server: without a token the answer is always no.
+  if (auth && !getToken()) {
+    endSession("Please log in to continue.");
+    throw new Error("Please log in to continue.");
+  }
 
   try {
     response = await fetch(`${API_BASE}${path}`, {
-      headers: buildHeaders(headers),
+      headers: buildHeaders(headers, auth),
       ...rest,
     });
   } catch {
@@ -75,6 +91,10 @@ export async function request(path, options = {}) {
     // what being offline looks like. "Failed to fetch" means nothing to the
     // person reading it.
     throw new Error("Could not reach the shop. Check your internet connection and try again.");
+  }
+
+  if (auth && response.status === 401) {
+    endSession("Your session has expired. Please log in again.");
   }
 
   return handleResponse(response);
