@@ -5,6 +5,7 @@ Front-end for an e-commerce web application, built for Noroff Exam Project 1 (FE
 **Live site:** https://soreng95.github.io/exam-project-1/
 **Design:** https://www.figma.com/design/87HCXBjMpy6Fxr662rNFpv/Aurora
 **Planning board:** https://github.com/users/Soreng95/projects/8
+**Video of myself explaining some code:** https://drive.google.com/file/d/1vBGzr6_mXIgopltyXeNByyDK96kGENrE/view?usp=sharing
 
 ## About
 
